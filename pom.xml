@@ -47,7 +47,7 @@
 	    <repository>
 			<id>github</id>
 			<name>GitHub Packages</name>
-	        <url>https://maven.pkg.github.com/nnsyed/cicd</url>
+	        <url>https://maven.pkg.github.com/nnsyed/polyglot-cicd</url>
 		</repository>		
 		<!--
 		<repository>
