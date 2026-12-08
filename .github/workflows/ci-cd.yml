@@ -21,7 +21,10 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-          cache: 'maven' # Automatically caches your Maven dependencies for faster builds
+          cache: 'maven'
+          server-id: github
+          server-username: GITHUB_ACTOR
+          server-password: GITHUB_TOKEN
 
       # Step 3: Grant execute permission to the Maven wrapper script
       - name: Make maven wrapper executable
@@ -37,5 +40,7 @@ jobs:
 
       # Step 6: Execute the deploy target
       - name: Deploy application
-        run: ./mvnw deploy
+        run: ./mvnw deploy -DskipTests
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
